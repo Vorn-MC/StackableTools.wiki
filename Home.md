@@ -25,6 +25,6 @@
 
 ## Next steps
 
-- [Install StackableTools](Installation)
-- [Configure stack sizes](Configuration)
-- [Check supported versions](Supported-versions)
+- [Install StackableTools](/stackabletools/installation/)
+- [Configure stack sizes](/stackabletools/configuration/)
+- [Check supported versions](/stackabletools/supported-versions/)

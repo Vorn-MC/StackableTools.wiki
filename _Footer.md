@@ -1,1 +1,1 @@
-[Vorn-MC](https://github.com/Vorn-MC) · [Docs](https://vorn-mc.github.io/.github/wiki/stackabletools/) · [MDX source](https://github.com/Vorn-MC/.github/tree/main/wiki/content/stackabletools) · [Gist](https://gist.github.com/YoannDev90/d0c8c88523c593517c00008affc562ca)
+[Vorn-MC](https://github.com/Vorn-MC) · [Docs](https://vorn-mc.github.io/wikis/stackabletools/) · [MDX source](https://github.com/Vorn-MC/wikis/tree/main/wiki/content/stackabletools) · [Gist](https://gist.github.com/YoannDev90/d0c8c88523c593517c00008affc562ca)

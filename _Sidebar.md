@@ -10,4 +10,4 @@
 - [Contributing](Contributing)
 - [Credits](Credits)
 
-[All Vorn-MC docs](https://vorn-mc.github.io/.github/wiki/)
+[All Vorn-MC docs](https://vorn-mc.github.io/wikis/)
