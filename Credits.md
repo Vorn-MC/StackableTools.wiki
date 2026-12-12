@@ -1,17 +1,14 @@
-## Credits
+## Developers
 
-### Developers
-- **YoannDev90** - Lead Developer
+- **YoannDev90** — lead developer
 
-### Special Thanks
-- Fabric Team — for the excellent modding framework
-- Prism Launcher — for launcher integration
-- Community Testers — for feedback and bug reports
+## Thanks
 
-### License
-CC0 1.0 Universal — See [LICENSE](https://github.com/YoannDev90/StackableTools/blob/master/LICENSE)
+- The Fabric team for the modding framework.
+- The NeoForge team for the loader and game tests.
+- The Horizon team for the native runtime.
+- Community testers for feedback and bug reports.
 
----
+## Licence
 
-**Last Updated:** May 3, 2026  
-**Wiki Version:** 1.0.0
+CC0 1.0 Universal. See [LICENSE](https://github.com/Vorn-MC/StackableTools/blob/dev/LICENSE) for details.

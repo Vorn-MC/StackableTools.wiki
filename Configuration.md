@@ -1,110 +1,47 @@
-## Configuration Guide
-
-### Where Is the Config File?
-
-The configuration file is located at:
-
-```
-.minecraft/config/stackabletools.toml
-```
-
-It is created automatically on first launch with default values.
-
-### Configuration Options
-
-#### Logging Section
-
-```toml
-[logging]
-enable = true              # Enable logging output
-level = "INFO"             # Log level: DEBUG, INFO, WARN, ERROR
-in_file = true             # Log to file (config/stackabletools.log)
-in_console = true          # Log to console
-```
-
-#### Stacking Section
+Stack sizes are configured in `config/stackabletools.toml`. The file is created on first launch.
 
 ```toml
 [stacking]
-enable = true              # Enable/disable all stacking features
+active_categories = ["tools", "potions", "enchant_book"]
+max_tool_stack_size = 8
 
-# Maximum stack sizes for each category
-max_stack_size = 64                # Default stack size
-max_tool_stack_size = 8            # Pickaxes, shovels, axes, hoes
-max_potion_stack_size = 16         # Potions
-max_enchanted_book_stack_size = 4  # Enchanted books
-max_weapon_stack_size = 1          # Swords, tridents (1 = no stacking)
-max_elytra_stack_size = 1          # Elytra (1 = no stacking)
-max_armor_piece_stack_size = 1     # Armor pieces (1 = no stacking)
-
-# Active item categories for stacking
-active_categories = [
-    "TOOLS",
-    "POTIONS",
-    "ENCHANTED_BOOKS",
-    "WEAPONS",
-    "ARMORS",
-    "ELYTRA"
-]
-
-# Exclude specific items from stacking (by registry ID)
-excluded_item_ids = [
-    # "minecraft:netherite_pickaxe"
-]
-
-# Manually enable stacking for specific items
-manual_stackable_item_ids = [
-    # "modname:custom_tool"
-]
+[stacking.overrides]
+# Exact item override
+"minecraft:diamond_pickaxe" = 2
+# Tag override; the tag name starts with #
+"#minecraft:swords" = 4
+# Disable stacking for one item
+"minecraft:elytra" = 0
 ```
 
-### Example Configurations
+## Priority order
 
-#### Minimal Stacking (Tools Only)
+`excluded_item_ids` > item override > tag override > active category > `manual_item_ids` > vanilla default.
 
-```toml
-[stacking]
-enable = true
-active_categories = ["TOOLS"]
-max_tool_stack_size = 4
-```
+When several tags match an item, the smallest configured stack size wins.
 
-#### Aggressive Stacking (Everything Stackable)
+## Categories and overrides
 
-```toml
-[stacking]
-enable = true
-active_categories = [
-    "TOOLS",
-    "POTIONS",
-    "ENCHANTED_BOOKS",
-    "WEAPONS",
-    "ARMORS",
-    "ELYTRA"
-]
-max_tool_stack_size = 32
-max_potion_stack_size = 32
-max_weapon_stack_size = 8
-max_armor_piece_stack_size = 8
-max_elytra_stack_size = 4
-```
+- `active_categories` lists the categories that may stack, such as `tools`, `potions` and `enchant_book`.
+- `max_*_stack_size` sets the size for a category.
+- `[stacking.overrides]` accepts an exact item ID or a tag prefixed with `#`.
+- A value of `0` disables stacking for the matching item or tag.
 
-#### Durability-Focused (Large Stacks, Low Potion Stacks)
+## Commands
 
-```toml
-[stacking]
-enable = true
-max_tool_stack_size = 16
-max_potion_stack_size = 4    # Potions are fragile
-max_weapon_stack_size = 1
-```
+All configuration-changing commands require permission level 2. The read-only `info` and `list` commands are available to every player.
 
-### Reloading Configuration
+| Command | Description |
+| --- | --- |
+| `/stackabletools info` | Show the rule applied to the item in your main hand |
+| `/stackabletools set <category> <size>` | Set the size for `all`, `tools`, `weapons`, `armors`, `potions`, `enchanted_books` or `elytra` |
+| `/stackabletools override <item-or-tag> <size>` | Add an item or tag override. Use `#namespace:tag` for tags |
+| `/stackabletools unset <item-or-tag>` | Remove an override |
+| `/stackabletools list` | List configured overrides |
+| `/stackabletools enable <true/false>` | Enable or disable stacking |
+| `/stackabletools reload` | Reload the configuration from disk |
+| `/config-mod` | Open the configuration file in a desktop editor |
 
-After editing the TOML file, run:
+## Apply changes
 
-```
-/reload
-```
-
-Or restart Minecraft. The mod will automatically detect and load the new configuration.
+Run `/stackabletools reload` after editing the file, or restart the game. Changes made with `/stackabletools set` and `/stackabletools override` are written to the configuration.

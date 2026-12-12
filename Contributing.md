@@ -1,80 +1,32 @@
-## Development Guide
+## Build from source
 
-### For Modders
+The repository uses [mise](https://mise.jdx.dev) to pin Java, Rust and jq.
 
-#### Building From Source
-
-**Prerequisites:**
-- Java 17+
-- Git
-- Gradle 8.11+
-
-**Steps:**
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/YoannDev90/StackableTools.git
-cd StackableTools
+mise install
+mise run test          # shared core tests
+mise run test:neoforge # NeoForge game tests
+mise run test:game     # Fabric game tests
+mise run build:matrix  # Fabric + NeoForge jars in dist/
 ```
 
-2. Configure the build:
-```bash
-cp compile_config_sample.json compile_config.json
-# Edit compile_config.json with your launcher paths
-```
+Run `mise tasks` to list every task. `mise.lock` records the exact tool artifacts.
 
-3. Build the mod:
-```bash
-./gradlew build
-```
+## Project layout
 
-The compiled JAR will be in `build/libs/`.
+| Path | Contents |
+| --- | --- |
+| `common/` | Shared stacking core |
+| `fabric/` | Fabric entry point and mixins |
+| `neoforge/` | NeoForge entry point and mixins |
+| `horizon/` | Native Rust port |
+| `docs/` | Architecture notes |
 
-#### Project Structure
+## Pull requests
 
-```
-src/
-├── main/
-│   ├── kotlin/stackabletools/
-│   │   ├── StackableTools.kt          # Main entry point
-│   │   ├── StackableToolsUtils.kt     # Core utilities
-│   │   ├── CustomLogger.kt            # Logging
-│   │   ├── config/
-│   │   │   ├── ConfigManager.kt
-│   │   │   ├── StackableToolsConfig.kt
-│   │   │   └── StackingCategory.kt
-│   │   └── mixin/
-│   │       ├── ArmorItemMixin.kt
-│   │       ├── ArmorSlotMixin.kt
-│   │       ├── ElytraItemMixin.kt
-│   │       ├── InventoryMixin.kt
-│   │       ├── ItemStackMixin.kt
-│   │       └── ScreenHandlerMixin.kt
-│   └── resources/
-│       ├── fabric.mod.json
-│       ├── stackabletools.mixins.json
-│       ├── stackabletools.default.toml
-│       └── assets/
-```
+1. Fork the repository and create a branch from the default branch.
+2. Keep the change focused and add tests when behaviour changes.
+3. Run the relevant mise tasks before pushing.
+4. Open a pull request describing the behaviour change and the tests you ran.
 
-#### Key Classes
-
-- **`StackableToolsUtils.kt`**: Core stacking logic
-  - `isStackableItem()` - Determines if an item can stack
-  - `canStackItems()` - Checks if two items are compatible
-
-- **`InventoryMixin.kt`**: Handles insertion into player inventory
-
-- **`ItemStackMixin.kt`**: Handles durability isolation when items are used
-
-- **`ConfigManager.kt`**: TOML configuration loading and saving
-
-### Contributing
-
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/MyFeature`
-3. Commit your changes: `git commit -m 'Add MyFeature'`
-4. Push to your fork: `git push origin feature/MyFeature`
-5. Open a Pull Request
+Link: [Vorn-MC/StackableTools](https://github.com/Vorn-MC/StackableTools)

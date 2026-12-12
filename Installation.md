@@ -1,36 +1,35 @@
-## Installation Guide
+## Requirements
 
-### Prerequisites
+| Component | Version |
+| --- | --- |
+| Minecraft | 1.20 – 26.3, depending on the loader build |
+| Fabric | Fabric Loader + Fabric API |
+| NeoForge | A build matching your Minecraft version |
+| Java | 17 or newer for Fabric and NeoForge |
 
-Before installing StackableTools, ensure you have:
+## Download
 
-1. **Fabric Loader**: Download from [fabricmc.net](https://fabricmc.net)
-2. **Fabric API**: Required mod dependency
-3. **Java 17+**: (Optional, but recommended for best performance)
+Download the jar that matches your loader and Minecraft version:
 
-### Step-by-Step Installation
+- [Modrinth](https://modrinth.com/mod/stackabletools)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/stackabletools)
+- [GitHub releases](https://github.com/Vorn-MC/StackableTools/releases)
 
-#### Option 1: Using a Launcher (Recommended)
+## Install
 
-1. Open your Minecraft launcher (Prism, Freesm Launcher, ATLauncher, etc.)
-2. Create or select a Fabric instance for your desired Minecraft version (1.20.0–1.20.4)
-3. Download the StackableTools `.jar` from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/stackabletools) or [Modrinth](https://modrinth.com/mod/stackabletools)
-4. Drag the `.jar` into the instance's `mods/` folder
-5. Launch and enjoy!
+1. Install the loader for your Minecraft version.
+2. On Fabric, add Fabric API. On NeoForge, no extra dependency is required.
+3. Put the StackableTools jar in the `mods/` folder.
+4. Start the game.
 
-#### Option 2: Manual Installation
+For a server, install the same jar on the server and use the same mod version on the clients.
 
-1. Locate your Minecraft `.minecraft` folder:
-   - **Windows**: `%APPDATA%\.minecraft`
-   - **Linux**: `~/.minecraft`
-   - **macOS**: `~/Library/Application Support/minecraft`
+## Horizon
 
-2. Navigate to the `mods` folder (create it if it doesn't exist)
-3. Download the latest StackableTools `.jar` from [Releases](https://github.com/YoannDev90/StackableTools/releases)
-4. Place the `.jar` in the `mods` folder
-5. Launch Minecraft with Fabric Loader
+Horizon builds are native `.hmod` packages. Build or download the Horizon package from the [`horizon/`](https://github.com/Vorn-MC/StackableTools/tree/dev/horizon) directory and install it with the Horizon runtime. Horizon support currently targets Minecraft 26.3.
 
-### Verifying Installation
+## Verify the install
 
-- In the Minecraft launcher, check the mods list — you should see "StackableTools" listed
-- In-game, run `/reload` to verify the mod is active (you'll see a console message)
+- Run `/stackabletools info` while holding an item to see the rule that applies to it.
+- Check that `config/stackabletools.toml` was created.
+- Run `/stackabletools list` to print configured overrides.

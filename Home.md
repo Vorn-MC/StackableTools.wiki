@@ -1,11 +1,30 @@
-### Welcome to StackableTools! 🛠️
+**StackableTools** makes tools, weapons, potions, enchanted books, armour pieces and elytra stack — without breaking durability or the vanilla inventory rules.
 
-**StackableTools** is a powerful Minecraft Fabric mod rewritten in Kotlin that revolutionizes inventory management by making tools, weapons, armor pieces, potions, and enchanted books stackable — without breaking game balance.
+> **Built for modpacks**
+>
+> Every category has its own stack size, and single items or item tags can override the category. A value of `0` disables stacking for that item or tag.
 
-#### What Makes StackableTools Special?
+## Features
 
-- **🎯 Smart Durability Isolation**: When you use a stacked item, only that single item takes damage. Your entire stack remains pristine!
-- **⚙️ Highly Configurable**: Fine-tune stack sizes for every item category directly in a TOML configuration file.
-- **🔄 Automatic Merging**: Picked-up items automatically merge into existing stacks with matching properties.
-- **🧪 Enchantment-Aware**: Respects enchantments and custom NBT data — no mixed stacks of different enchanted items.
-- **💪 Mending-Compatible**: Works perfectly with Mending and Unbreaking enchantments.
+- **Stackable tools and weapons** — pickaxes, shovels, axes, hoes, swords and tridents.
+- **Potions** — up to 16 by default, with NBT-aware stacking so different potions never mix.
+- **Enchanted books** — identical enchantments stack together.
+- **Durability isolation** — only the item you use takes damage; the rest of the stack stays pristine.
+- **Per-item and per-tag rules** — item rules beat tag rules, and tag rules beat categories.
+- **Safe workstation use** — anvils, enchanting tables and grindstones consume one item from a stack at a time.
+- **Mending compatible** — works with Mending and Unbreaking.
+- **Automatic merging** — picked-up items merge into matching stacks.
+
+## Loaders
+
+| Loader | Versions |
+| --- | --- |
+| Fabric | 1.20 – 1.20.6, 1.21.0 – 1.21.11, 26.1 – 26.3 |
+| NeoForge | 1.20.4 – 1.20.6, 1.21.1 – 1.21.8, 1.21.9 – 1.21.11, 26.1 – 26.3 |
+| Horizon | 26.3 |
+
+## Next steps
+
+- [Install StackableTools](Installation)
+- [Configure stack sizes](Configuration)
+- [Check supported versions](Supported-versions)

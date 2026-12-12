@@ -1,85 +1,43 @@
-## Troubleshooting
+## Mixin config error at launch
 
-### Common Issues & Solutions
-
-#### Issue: "Error parsing Mixin config" on Launch
-
-**Symptoms:**
-```
+```text
 java.lang.RuntimeException: Error parsing or using Mixin config stackabletools.mixins.json
 ```
 
-**Solutions:**
-1. Ensure **Fabric Loader** ≥0.18.5 is installed
-2. Verify **Fabric API** is installed for your Minecraft version
-3. Delete the mod and reinstall the latest version from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/stackabletools) or [Modrinth](https://modrinth.com/mod/stackabletools)
+- Install a Fabric Loader version compatible with your Minecraft version.
+- Install Fabric API on Fabric.
+- Remove old jars and install the latest build for your exact version.
 
-#### Issue: Items Still Don't Stack
+## Items still do not stack
 
-**Symptoms:**
-- Configuration is correct, but items won't stack
+1. Run `/stackabletools reload`.
+2. Run `/stackabletools info` while holding the item.
+3. Check `stackabletools.toml` for typos in category names.
+4. Confirm the mod is listed in the launcher's mod list.
+5. Restart the game instead of only reloading.
 
-**Solutions:**
-1. Run `/reload` in-game to reload the configuration
-2. Check `stackabletools.toml` for typos in category names
-3. Verify the mod appears in `/mods` list
-4. Restart Minecraft entirely (don't just reload)
+## Lag with large stacks
 
-#### Issue: Performance Lag When Stacking Many Items
+- Reduce the `max_*_stack_size` values.
+- Remove unused categories from `active_categories`.
+- Update the loader to its latest version.
+- Give Minecraft more memory if the pack is large.
 
-**Symptoms:**
-- Frame rate drops when managing large stacks
-- Inventory feels sluggish
+## Mending does not repair a stacked tool
 
-**Solutions:**
-1. Reduce `max_*_stack_size` values in config
-2. Limit the number of active categories
-3. Update Fabric Loader to the latest version
-4. Allocate more RAM to Minecraft (increase `-Xmx` in launcher settings)
+This is expected. Mending applies to the active item only. Use one tool at a time, or let the damaged item leave the stack before repairing it.
 
-#### Issue: Mending Enchantment Not Working With Stacked Tools
+## Crashes only on a server
 
-**Symptoms:**
-- Tools with Mending enchantment don't repair
+- Install StackableTools on the server as well as on clients.
+- Use the same mod version on both sides.
+- Check the server log for the first exception, not only the crash report.
 
-**Solutions:**
-1. Ensure only **one** tool is in use (not stacked)
-2. The Mending enchantment must be on the tool being held
-3. This is expected behavior — Mending only applies to the active tool
+## Get help
 
-#### Issue: Crashes in Multiplayer
+Open an issue on [Vorn-MC/StackableTools](https://github.com/Vorn-MC/StackableTools/issues) and include:
 
-**Symptoms:**
-- Crash occurs only on servers
-- Works fine in single-player
-
-**Solutions:**
-1. Install StackableTools on the **server** as well
-2. Ensure server and client have **matching** mod versions
-3. Check server logs for error messages
-
-### Debug Commands
-
-StackableTools includes debug commands for troubleshooting:
-
-```bash
-# Give yourself test items (OP only)
-/debug-test
-
-# Reload configuration (OP only)
-/reload
-
-# Open configuration file (OP only)
-/config-mod
-```
-
-### Getting Help
-
-If issues persist:
-1. Check the [GitHub Issues](https://github.com/YoannDev90/StackableTools/issues) page
-2. Provide:
-   - Your Minecraft version
-   - Fabric Loader version
-   - Fabric API version
-   - Your `stackabletools.toml` file
-   - Full crash log (if applicable)
+- Minecraft version and loader version.
+- StackableTools version.
+- The contents of `config/stackabletools.toml`.
+- The full log or crash report.
